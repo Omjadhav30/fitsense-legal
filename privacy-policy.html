@@ -22,8 +22,8 @@
 </header>
 <main class="doc">
 <h1>AI FitSense — Privacy Policy</h1>
-<p><strong>Last updated:</strong> 2026-10-01</p>
-<p>This policy describes what data AI FitSense ("the app," "we," "us") collects, how it's used, and how it's stored. It is written directly from the app's actual implementation, not a generic template — every data category below reflects a real field, collection, or SDK call in the app's code as of this draft.</p>
+<p><strong>Last updated:</strong> 2026-12-23</p>
+<p>This policy describes what data AI FitSense ("the app," "we," "us") collects, how it's used, and how it's stored. It is written directly from the app's actual implementation, not a generic template — every data category below reflects a real field, collection, or SDK call in the app's code on that date.</p>
 <h2>1. Who this applies to</h2>
 <p>This policy applies to anyone who creates an account and uses the AI FitSense mobile app. AI FitSense is intended for users who are 18 years of age or older.</p>
 <h2>2. Data we collect</h2>
@@ -31,7 +31,9 @@
 <ul>
 <li><strong>Email address and password</strong>, collected at sign-up and managed by Firebase Authentication. We never see or store your plain-text password — Firebase handles authentication and stores only a securely hashed credential.</li>
 <li><strong>Name:</strong> the name you enter right after sign-up, stored with your profile.</li>
-<li><strong>Consent timestamp:</strong> the date and time you accepted this policy at sign-up, so we have a record of when consent was given.</li>
+<li><strong>Consent:</strong> the dates and times when you accepted the terms and this policy, and when you agreed that we may use your health details.</li>
+<li><strong>Email confirmation:</strong> whether you have confirmed your email address. We need this before you can use the app.</li>
+<li><strong>Google sign-in:</strong> if you continue with Google, Google tells us your name and email address. We do not receive your Google password.</li>
 </ul>
 <h3>2.2 Profile data</h3>
 <p>Collected during profile setup and editable afterward:</p>
@@ -44,11 +46,14 @@
 <li>Fitness goal</li>
 <li>An optional custom daily water intake target, if you choose to set one instead of using the calculated default</li>
 <li>Optional self-reported answers about your training experience, familiarity with exercises, and strength level, used to estimate a fitness readiness level. That readiness level is calculated by our backend from your answers and profile and stored with your profile.</li>
+<li>Where you train (home, gym or both)</li>
+<li>Your food answers: what you eat, foods to leave out of your plans, foods you can get, whether you have a stove, how long you can cook, the days you eat out, how your day is split into meals, and the dishes you asked to keep or never see. Foods you leave out can point to an allergy, so we treat them as health details.</li>
 </ul>
 <h3>2.3 Activity and health-adjacent data you generate by using the app</h3>
 <ul>
 <li><strong>Workout plans and history:</strong> your assigned weekly workout plan and a record of which workout days you've marked complete.</li>
-<li><strong>Diet plans:</strong> your generated daily meal plan and calorie target. If you use food search, your search terms are sent to the USDA FoodData Central public database to look up nutrition information — no personal profile data is included in that lookup, only the food name you typed.</li>
+<li><strong>Meal plans:</strong> your weekly meal plan and calorie target. Dishes come from the app's own list. When you search for a food, the words you type go to our server, which looks them up in that list. They are not stored and not sent to anyone else.</li>
+<li><strong>Questions to Ask FitSense:</strong> a question you type in the chat goes to our server, which picks one of its own written answers. No artificial intelligence service receives it. Neither the question nor the answer is stored.</li>
 <li><strong>Water intake logs:</strong> timestamped entries each time you log water intake.</li>
 <li><strong>Weight/progress logs:</strong> timestamped weight entries you log over time, used to show your progress trend and streak.</li>
 </ul>
@@ -57,41 +62,60 @@
 <p><strong>Added 2026-09-24:</strong> we do store how long a pose-detection session lasted (a duration in seconds, added to your workout history when a session ends) — this is a single elapsed-time number, not camera, image, or landmark data, and doesn't change the "never leaves your device" guarantee above for the actual camera/pose data itself.</p>
 <h3>2.5 Automatically collected diagnostic data</h3>
 <ul>
-<li><strong>Crash reports</strong> (Firebase Crashlytics): if the app crashes or hits an unhandled error, technical diagnostic information (stack trace, device model, OS version, app version) is sent to help us fix the bug. This is disabled in development builds and only active in the released app.</li>
-<li><strong>App usage analytics</strong> (Firebase Analytics): the app integrates Firebase Analytics to eventually collect automatic screen-view and navigation events (which screens are opened and when), to understand app usage. <strong>Corrected 2026-09-24:</strong> a known build configuration issue currently prevents Analytics from initializing on the released app at all, so no usage data is actually being collected right now, despite being integrated. This section will be updated to describe real collection once that's fixed. We do not log any custom in-app events beyond this automatic screen tracking, when it is working.</li>
+<li><strong>Crash reports</strong> (Firebase Crashlytics): these are <strong>off</strong> until you turn on "Send crash reports" in Profile. If they are on and the app crashes, technical information (where in the code it stopped, phone model, Android version, app version) is sent to help us fix the problem. You can turn them off again at any time.</li>
+<li><strong>No usage analytics:</strong> the app does not include Firebase Analytics or any advertising software, and we do not record which screens you open.</li>
 <li><strong>Pose-detection library metrics (Google ML Kit):</strong> the pose detection library the app uses sends Google metrics about how the library performs and is used. According to Google's ML Kit documentation, this includes device information (manufacturer, model, OS version, build, and available ML hardware accelerators), the app's package name and version, per-installation identifiers that are not intended to uniquely identify a user or physical device, performance metrics (such as latency), API configuration (such as image format and resolution), event types (such as feature initializations, model downloads, detection, and resource releases), and error codes. Google states it uses this data to measure performance, debug, maintain and improve the library, and detect misuse or abuse. Per Google, the camera images and the pose results themselves are not sent to Google. Google also states that the pose detection library uses Firebase Remote Config and Firebase Installations for remote configuration diagnostics. This is Google's description, not something we control.</li>
 </ul>
+<h3>2.6 Choices and content that stay on your phone</h3>
+<p>Some things you set up in the app are kept <strong>only on your phone</strong>. They are not part of your profile in the cloud, they are not sent to our servers, to Firebase or to anyone else, and we cannot see them.</p>
+<ul>
+<li><strong>Your profile picture.</strong> You can use one of eight pictures drawn from your name (the app keeps only which style you chose), or your own photo, picked from your gallery or taken with your camera. A photo you choose is copied into the app's private storage on your phone and shrunk to at most 1024 pixels on its longest side. It is shown only on that phone, so it does not appear on your other devices. While you choose, the picker works on temporary copies in the app's cache, which the app deletes as soon as you save or cancel. When you pick from the gallery, Android's own photo picker hands the app only the picture you select; the app cannot see the rest of your photos. When you take a photo, your phone's camera app takes it, and that app or your gallery may keep its own copy under its own rules. The app's copy is removed when you choose a drawn picture instead, when you delete your account, or when you uninstall the app or clear its data.</li>
+<li><strong>Reminders.</strong> If you turn on a workout, water or weekly weigh-in reminder, the days and times you choose are saved on your phone and the reminders are scheduled with your phone's own notification system, which shows them on that phone. Nothing about them is sent to us, and we do not know whether you use them. Android asks your permission before the app may show notifications (on Android 13 and later), and you can switch notifications off for the app in your phone's settings at any time. Reminders keep working after your phone restarts. Signing out cancels the reminders on that phone, and your choices are kept for your next sign-in on the same phone.</li>
+<li><strong>Look and feel.</strong> Your choice of light, dark or automatic appearance, and the switches for vibration and touch sounds, are saved on your phone. The touch sound is a short sound that comes with the app: the app does not use your microphone and does not record any audio.</li>
+<li><strong>A workout you have started.</strong> Your finished sets are kept on the phone until you finish the workout, so a phone call does not lose them. They are used only on the same day.</li>
+</ul>
+<h3>2.7 Permissions the app asks for on your phone</h3>
+<ul>
+<li><strong>Internet:</strong> to reach your account, your plans and the services in section 5.</li>
+<li><strong>Camera:</strong> for the guided exercise feature (section 2.4) and, only if you choose "Camera" when setting your picture, to take a profile photo. It is asked for at the moment you use it.</li>
+<li><strong>Notifications:</strong> only if you turn on a reminder, so the reminder can show.</li>
+<li><strong>Vibration:</strong> for the short vibration when you press a button, which you can turn off in Profile.</li>
+<li><strong>Run at start-up:</strong> so reminders you turned on are restored after your phone restarts.</li>
+</ul>
+<p>The app does not ask for your location, contacts, microphone or access to your photo library as a whole.</p>
 <h2>3. How we use this data</h2>
 <ul>
 <li>To provide the app's core features: generating your personalized workout and diet plans, tracking your water intake and weight progress, and giving you real-time exercise feedback.</li>
 <li>To calculate the metrics (BMI, BMR, TDEE, calorie targets) your plans are based on.</li>
+<li>To show your chosen picture and to send you the reminders you turn on, on your phone (section 2.6).</li>
 <li>To diagnose and fix crashes and technical problems (Crashlytics).</li>
-<li>To understand overall app usage and improve the app (Analytics).</li>
 </ul>
 <p>We do not sell your data. We do not use your health, fitness, or profile data for advertising, and we do not share it with third parties for their own marketing purposes.</p>
 <h2>4. Where your data is stored</h2>
-<p>Your account and activity data is stored in <strong>Google Firebase</strong> (Cloud Firestore), a cloud database service, associated with your account and accessible only to you. Plan generation and metric calculations are performed by our backend server, which briefly processes your data on each request but does not maintain a separate copy of it outside Firestore. Firebase Authentication similarly manages your login credentials on Google's infrastructure.</p>
+<p>Your account and activity data is stored in <strong>Google Firebase</strong> (Cloud Firestore), a cloud database service, associated with your account and accessible only to you. Plan generation and metric calculations are performed by our backend server, which briefly processes your data on each request but does not maintain a separate copy of it outside Firestore. Firebase Authentication similarly manages your login credentials on Google's infrastructure. What section 2.6 describes (your profile photo, your reminders, a workout in progress, and your look-and-feel choices) is stored only on your phone, not in Firebase.</p>
+<p>So that the app works without internet, your phone also keeps a copy of your profile, plans and logs. The app deletes this copy when you log out or delete your account. The app switches off Android's backup, so nothing it keeps on your phone is copied to a Google backup or to a new phone.</p>
 <h2>5. Third-party services</h2>
 <ul>
-<li><strong>Firebase (Google):</strong> authentication, database (Cloud Firestore), crash reporting (Crashlytics), and analytics (currently not collecting, as described in section 2.5).</li>
+<li><strong>Firebase (Google):</strong> authentication, database (Cloud Firestore) and crash reporting (Crashlytics).</li>
 <li><strong>Render:</strong> hosts our backend server, which generates your plans and calculates your metrics. Requests from the app to the backend, which include the profile data needed for those calculations and your sign-in token (so the server can confirm who you are), are handled on Render's infrastructure.</li>
-<li><strong>Google Fonts:</strong> the app downloads its typefaces from Google's font servers while running, so Google receives a standard font request from your device (including its IP address). No account, profile, or activity data is included.</li>
-<li><strong>USDA FoodData Central:</strong> a public U.S. government nutrition database, queried only with the food name you search for — no account or profile data is sent.</li>
 <li><strong>Google ML Kit (Google):</strong> powers pose detection. Camera images and pose results are processed on your device (section 2.4); Google receives the usage and performance metrics described in section 2.5.</li>
 </ul>
 <h2>6. Your choices and rights</h2>
 <ul>
 <li>You can edit or correct your profile data at any time from within the app.</li>
-<li><strong>You can delete your account yourself, inside the app.</strong> Go to the <strong>Profile</strong> tab and tap <strong>Delete account</strong>. You will be asked to confirm your password and to type DELETE. This permanently deletes your login and your profile, workout plans and history, diet plans, weight and progress logs, and water intake logs. It cannot be undone. If something can't be deleted on the first try, the app tells you and keeps your login so you can try again.</li>
+<li>You can change or remove your profile picture, turn each reminder off, and turn vibration and touch sounds off, at any time in the <strong>Profile</strong> tab. Switching a reminder off cancels it on your phone right away.</li>
+<li><strong>You can delete your account yourself, inside the app.</strong> Go to the <strong>Profile</strong> tab and tap <strong>Delete account</strong>. You will be asked to confirm your password. This permanently deletes your login and your profile, workout plans and history, diet plans, weight and progress logs, and water intake logs. It also removes the profile photo and the reminders saved on the phone you delete from. It cannot be undone. If something can't be deleted on the first try, the app tells you and keeps your login so you can try again.</li>
 <li><strong>If you can no longer use the app</strong> (for example you uninstalled it or can't sign in), email us at <a href="mailto:omj65425@gmail.com">omj65425@gmail.com</a> from the address on your account and ask us to delete your account and data. We will delete it within <strong>30 days</strong>.</li>
+<li><strong>You can take back your agreement</strong> to our use of your health details. The app cannot make plans without them, so taking it back means deleting your account, which you can do in the app at any time.</li>
 </ul>
 <h2>7. Data retention</h2>
 <p>Your data is retained for as long as your account remains active. When you delete your account in the app, the data listed in section 6 is deleted from our database right away. Some limited information may remain for a while after that:</p>
 <ul>
-<li>Our hosting provider (Render) may keep routine server logs for a limited time under its own policies. These can include your account ID, but not your profile or activity data.</li>
+<li>Our hosting provider (Render) may keep routine server logs for a limited time under its own policies. We have set the server not to log the addresses of requests, so they do not contain your profile or activity data.</li>
 <li>Crash reports (section 2.5) are not linked to your account by us and are not removed by deleting your account.</li>
 <li>Where retention is required for legal or fraud-prevention purposes.</li>
 </ul>
+<p>What section 2.6 describes stays on your phone until you remove it, as described there, or uninstall the app or clear its data. Deleting your account from one phone does not reach other phones you used: a picture or reminder saved on another phone stays there until you sign in and change it, or uninstall the app or clear its data.</p>
 <h2>8. Children's privacy</h2>
 <p>AI FitSense is intended for adult users only (<strong>18 and older</strong>). It is not directed at children and is not intended for use by anyone under 18. The app does not accept profile ages below 18.</p>
 <h2>9. Changes to this policy</h2>
